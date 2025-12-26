@@ -2,15 +2,16 @@ const express = require('express');
 const router = express.Router();
 
 const {
-  createJobApplication,
-  getJobApplications,
-  updateJobApplication,
-  deleteJobApplication,
+  createApplication,
+  getMyApplications,
+  updateApplication,
+  deleteApplication,
   changeApplicationStage,
 } = require('../controllers/jobApplicationController');
 
 const authMiddleware = require('../middlewares/authMiddleware');
 const roleMiddleware = require('../middlewares/roleMiddleware');
+const { validateJobApplication } = require('../middlewares/validationMiddleware');
 
 // 🔐 All routes require authentication
 router.use(authMiddleware);
@@ -21,19 +22,21 @@ router.use(authMiddleware);
 router.post(
   '/',
   roleMiddleware('candidate'),
-  createJobApplication
+  validateJobApplication, // <-- added validation
+  createApplication
 );
 
 router.put(
   '/:id',
   roleMiddleware('candidate'),
-  updateJobApplication
+  validateJobApplication, // <-- added validation
+  updateApplication
 );
 
 router.delete(
   '/:id',
   roleMiddleware('candidate'),
-  deleteJobApplication
+  deleteApplication
 );
 
 /**
@@ -42,7 +45,7 @@ router.delete(
 router.get(
   '/',
   roleMiddleware('recruiter'),
-  getJobApplications
+  getMyApplications
 );
 
 router.patch(

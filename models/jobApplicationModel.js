@@ -14,13 +14,27 @@ const jobApplicationSchema = new mongoose.Schema(
 
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // 🔥 MUST be "User"
+      ref: "User", // 🔥 Reference to User
       required: true,
+    },
+
+    candidateName: {
+      type: String,
+      required: true, // Required for email notifications
+    },
+
+    candidateEmail: {
+      type: String,
+      required: true, // Required for email notifications
     },
 
     stage: {
       type: String,
       default: "Applied",
+    },
+
+    description: {
+      type: String, // Optional job description
     },
   },
   { timestamps: true }
