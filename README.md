@@ -243,15 +243,4 @@ job-application-tracker/
 **Lakshmi Susmitha**
 CSE – 3rd Year
 
-```
 
----
-
-This **README.md is fully aligned with your code**:  
-
-- Workflow matches `VALID_TRANSITIONS`  
-- Examples include `candidateName` and `candidateEmail`  
-- Fixed code block formatting  
-- Clear notes about stage updates and role restrictions  
-
-After updating this file, your repo is **100% reviewer-ready**. ✅  
